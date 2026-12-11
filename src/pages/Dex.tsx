@@ -48,9 +48,10 @@ export function Dex() {
       <p className="botdex-meta">
         FIELD {counts.fieldSeen}/{counts.field} seen · {counts.fieldCaught} caught · WILD {counts.wild} · {counts.wildCaught} caught
       </p>
-      <div className="botdex-tabs">
+      <div className="botdex-tabs" role="group" aria-label="Catalog">
         <button
           type="button"
+          aria-pressed={book === "field"}
           className={book === "field" ? `primary${hot("botdexField")}` : hot("botdexField").trim()}
           onClick={() => {
             setBook("field");
@@ -62,6 +63,7 @@ export function Dex() {
         </button>
         <button
           type="button"
+          aria-pressed={book === "wild"}
           className={book === "wild" ? `primary${hot("botdexWild")}` : hot("botdexWild").trim()}
           onClick={() => {
             setBook("wild");
@@ -73,11 +75,11 @@ export function Dex() {
         </button>
       </div>
       <div className="botdex-types" role="group" aria-label="Filter by type">
-        <button type="button" className={type === "all" ? "on" : ""} onClick={() => setType("all")}>
+        <button type="button" className={type === "all" ? "on" : ""} aria-pressed={type === "all"} onClick={() => setType("all")}>
           All
         </button>
         {TYPE_IDS.map((id) => (
-          <button key={id} type="button" className={type === id ? "on" : ""} onClick={() => setType(id)}>
+          <button key={id} type="button" className={type === id ? "on" : ""} aria-pressed={type === id} onClick={() => setType(id)}>
             {TYPE_META[id].label}
           </button>
         ))}

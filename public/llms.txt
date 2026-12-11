@@ -2,7 +2,7 @@
 
 > A Field Guide for Grok Bots. Walk. Identify. Keep six. Skip the costumes. Never click Add.
 
-Version: 4.0.0 The Wilds
+Version: 4.0.1 The Wilds
 URL: https://pokebot.jonbailey.xyz/
 One-liner: Walk the field. Keep six. Never Add.
 

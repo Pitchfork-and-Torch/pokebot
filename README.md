@@ -1,5 +1,7 @@
 # PokeBot Field Guide
 
+Live site: https://pokebot.jonbailey.xyz/
+
 Walk the field. Keep six. Never Add.
 
 Paste a share URL or a job. Skip, Watch, or Keep. We never click Add. Keep six. Cap 50.
@@ -21,7 +23,7 @@ Desk opens on paste. Identify, then Keep / Watch / Skip. The six sit on the righ
 
 Handheld skin: Press A to power on. Tape for chip sounds. LEFT/RIGHT cycles Paste / Six / Box / More. The plastic does not resize.
 
-Need loop:
+A typical pass:
 
 1. Census (how many already on the account; optional names become stubs).
 2. IMPORT: paste a roster dump. Ingest. Read the kill list.
@@ -36,9 +38,9 @@ npm test
 npm run build
 ```
 
-Windows double-click: `Start-PokeBot.cmd` in this folder (or the Desktop copy).
+Windows: after `npm run build`, double-click `Start-PokeBot.cmd`. It serves the built site at http://127.0.0.1:4173 and includes identify.
 
-Save file is `localStorage` key `pokebot.v2`. No account. Identify of live `x.ai/bot` URLs needs the preview with `/api/identify` (`scripts/start_preview.py`), not a bare static folder.
+Save file is `localStorage` key `pokebot.v2`. No account. Identify of live `x.ai/bot` URLs works in `npm run dev`, `npm run preview`, and `Start-PokeBot.cmd`. A plain static file server does not.
 
 ## 60-second demo
 

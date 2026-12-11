@@ -13,9 +13,10 @@ export function Gym() {
   const [tab, setTab] = useState<"monday" | "match">(laneMatch ? "monday" : "match");
   return (
     <Screen title="Gym">
-      <div className="botdex-tabs">
+      <div className="botdex-tabs" role="group" aria-label="Gym mode">
         <button
           type="button"
+          aria-pressed={tab === "monday"}
           className={tab === "monday" ? `primary${hot("mondayTab")}` : hot("mondayTab").trim()}
           onClick={() => setTab("monday")}
           {...tip("mondayTab")}
@@ -24,6 +25,7 @@ export function Gym() {
         </button>
         <button
           type="button"
+          aria-pressed={tab === "match"}
           className={tab === "match" ? `primary${hot("matchTab")}` : hot("matchTab").trim()}
           onClick={() => setTab("match")}
           {...tip("matchTab")}
