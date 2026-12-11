@@ -260,7 +260,7 @@ button.ghost {
   letter-spacing: 0.28em;
   font-size: 10px;
   text-transform: uppercase;
-  color: #8a6a22;
+  color: #6b4e16;
   font-family: var(--font-ui);
 }
 
@@ -308,7 +308,7 @@ button.ghost {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #8a6a22;
+  color: #6b4e16;
   border: 1px solid var(--fable-gold);
   background: transparent;
 }
@@ -365,7 +365,7 @@ button.ghost {
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8a6a22;
+  color: #6b4e16;
   font-weight: 600;
   margin: 0 0 6px;
 }

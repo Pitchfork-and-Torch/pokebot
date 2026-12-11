@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,7 +14,7 @@ DIST = ROOT / "dist"
 HOST = "127.0.0.1"
 PORT = 4173
 ALLOW = {"x.ai", "www.x.ai", "grok.com", "www.grok.com"}
-UA = "PokeBot-Field-Guide/3 identify"
+UA = "PokeBot-Field-Guide/4 identify"
 
 
 def allow(url: str) -> bool:
@@ -26,6 +27,38 @@ def allow(url: str) -> bool:
         return u.scheme in ("http", "https") and host in ALLOW and path.startswith("/bot/")
     except Exception:
         return False
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def fetch_allowed(url: str) -> tuple[str, int, str]:
+    current = url
+    for _ in range(4):
+        req = urllib.request.Request(current, headers={"User-Agent": UA, "Accept": "text/html"})
+        try:
+            with _OPENER.open(req, timeout=12) as res:
+                html = res.read()[:120_000].decode("utf-8", "replace")
+                return current, int(res.status), html
+        except urllib.error.HTTPError as exc:
+            try:
+                if exc.code not in (301, 302, 303, 307, 308):
+                    raise
+                loc = exc.headers.get("Location") if exc.headers else None
+                if not loc:
+                    raise
+                nxt = urllib.parse.urljoin(current, loc)
+                if not allow(nxt):
+                    raise ValueError("host")
+                current = nxt
+            finally:
+                exc.close()
+    raise ValueError("host")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -51,15 +84,12 @@ class Handler(SimpleHTTPRequestHandler):
         if not allow(url):
             self._json({"error": "host"}, 400)
             return
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
         try:
-            with urllib.request.urlopen(req, timeout=12) as res:
-                html = res.read()[:120_000].decode("utf-8", "replace")
-                status = res.status
+            final_url, status, html = fetch_allowed(url)
         except Exception as exc:
             self._json({"error": "fetch", "detail": type(exc).__name__}, 400)
             return
-        self._json({"url": url, "html": html, "status": status}, 200)
+        self._json({"url": final_url, "html": html, "status": status}, 200)
 
     def _json(self, payload: dict, code: int) -> None:
         data = json.dumps(payload).encode("utf-8")

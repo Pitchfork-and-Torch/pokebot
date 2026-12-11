@@ -1,7 +1,7 @@
 export const PRODUCT = {
   name: "PokeBot",
   title: "Field Guide",
-  version: "v4.0",
+  version: "v4.0.1",
   oneLiner: "Walk the field. Keep six. Never Add.",
   fiveSeconds: "Walk. Identify. Keep, Watch, or Skip. We never click Add.",
 } as const;

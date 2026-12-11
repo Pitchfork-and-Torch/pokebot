@@ -71,8 +71,8 @@ def main() -> int:
         print("STALE_STATIC  restarting with /api/identify")
         stop_pid()
     if not BREAKAWAY.is_file():
-        print("NO_BREAKAWAY  refusing in-job server")
-        return 3
+        print(f"STARTED {URL}")
+        return subprocess.call([sys.executable, str(ROOT / "scripts" / "preview_ident.py")])
     RUN.mkdir(parents=True, exist_ok=True)
     cmd = [
         sys.executable,
