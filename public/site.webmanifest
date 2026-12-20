@@ -1,0 +1,14 @@
+{
+  "name": "PokeBot Field Guide",
+  "short_name": "PokeBot",
+  "description": "A field guide for Grok Bots. Walk the field. Keep six. We never click Add.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#14110e",
+  "theme_color": "#3a2f24",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

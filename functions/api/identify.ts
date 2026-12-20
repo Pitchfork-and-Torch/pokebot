@@ -23,19 +23,27 @@ function limited(ip: string): boolean {
   return cur.n > MAX_HITS;
 }
 
+const HEADERS = { "cache-control": "no-store", "x-content-type-options": "nosniff" };
+
+function json(body: unknown, status = 200, extra: Record<string, string> = {}): Response {
+  return Response.json(body, { status, headers: { ...HEADERS, ...extra } });
+}
+
+export const onRequest = (): Response => json({ error: "method" }, 405, { allow: "POST" });
+
 export const onRequestPost = async (ctx: { request: Request }): Promise<Response> => {
   const ip = ctx.request.headers.get("cf-connecting-ip") || ctx.request.headers.get("x-forwarded-for") || "local";
   if (limited(ip.split(",")[0]?.trim() || "local")) {
-    return Response.json({ error: "rate" }, { status: 429 });
+    return json({ error: "rate" }, 429, { "retry-after": "60" });
   }
   let body: { url?: string } = {};
   try {
     body = (await ctx.request.json()) as { url?: string };
   } catch {
-    return Response.json({ error: "json" }, { status: 400 });
+    return json({ error: "json" }, 400);
   }
   const url = (body.url || "").trim();
-  if (!allow(url)) return Response.json({ error: "host" }, { status: 400 });
+  if (!allow(url)) return json({ error: "host" }, 400);
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), 4000);
   try {
@@ -49,17 +57,17 @@ export const onRequestPost = async (ctx: { request: Request }): Promise<Response
       });
       if (res.status < 300 || res.status >= 400) break;
       const loc = res.headers.get("location");
-      if (!loc) return Response.json({ error: "host" }, { status: 400 });
+      if (!loc) return json({ error: "host" }, 400);
       const next = new URL(loc, current).href;
-      if (!allow(next)) return Response.json({ error: "host" }, { status: 400 });
+      if (!allow(next)) return json({ error: "host" }, 400);
       current = next;
       res = null;
     }
-    if (!res || !allow(current)) return Response.json({ error: "host" }, { status: 400 });
+    if (!res || !allow(current)) return json({ error: "host" }, 400);
     const html = (await res.text()).slice(0, 120_000);
-    return Response.json({ url: current, html, status: res.status });
+    return json({ url: current, html, status: res.status });
   } catch {
-    return Response.json({ error: "fetch" }, { status: 504 });
+    return json({ error: "fetch" }, 504);
   } finally {
     clearTimeout(timer);
   }
