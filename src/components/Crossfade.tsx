@@ -21,33 +21,27 @@ export function Crossfade({
   const [layers, setLayers] = useState<Layer[]>([{ uid: 0, k, node: children, on: true }]);
 
   useEffect(() => {
-    if (k === lastK.current) {
-      setLayers((prev) => {
-        if (prev.length === 0) return prev;
-        const copy = [...prev];
-        const top = copy[copy.length - 1];
-        if (top) copy[copy.length - 1] = { ...top, node: children };
-        return copy;
-      });
-      return;
-    }
+    if (k !== lastK.current) return;
+    setLayers((prev) => {
+      const top = prev[prev.length - 1];
+      if (!top) return prev;
+      return [...prev.slice(0, -1), { ...top, node: children }];
+    });
+  }, [k, children]);
+
+  // The incoming layer fades in with a CSS animation, so a swap never depends on a second render landing in time.
+  useEffect(() => {
+    if (k === lastK.current) return;
     lastK.current = k;
     uid.current += 1;
     const id = uid.current;
-    setLayers((prev) =>
-      [...prev.map((l) => ({ ...l, on: false })), { uid: id, k, node: children, on: false }].slice(-2),
-    );
-    const enter = window.requestAnimationFrame(() => {
-      setLayers((prev) => prev.map((l) => (l.uid === id ? { ...l, on: true } : l)));
-    });
+    setLayers((prev) => [...prev.map((l) => ({ ...l, on: false })), { uid: id, k, node: children, on: true }].slice(-2));
     const prune = window.setTimeout(() => {
-      setLayers((prev) => prev.filter((l) => l.uid === id || l.on));
+      setLayers((prev) => prev.filter((l) => l.on));
     }, 420);
-    return () => {
-      window.cancelAnimationFrame(enter);
-      window.clearTimeout(prune);
-    };
-  }, [k, children]);
+    return () => window.clearTimeout(prune);
+    // Keyed on k alone: a new child under the same key updates in place above.
+  }, [k]);
 
   return (
     <div className={`crossfade ${slim ? "slim" : ""}`}>

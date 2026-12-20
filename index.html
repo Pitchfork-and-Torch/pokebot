@@ -3,16 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#3A2F24" />
-    <title>PokeBot Field Guide</title>
+    <title>PokeBot Field Guide - Walk the field. Keep six.</title>
     <meta
       name="description"
-      content="Walk the field. Stamp Keep, Watch, or Skip. Keep six. We never click Add."
+      content="A field guide for Grok Bots. Walk the field, identify wild bots, and stamp Keep, Watch, or Skip. Keep six. Runs in your browser with no account. We never click Add."
     />
+    <meta name="author" content="Jon Bailey" />
+    <meta name="application-name" content="PokeBot Field Guide" />
+    <meta name="apple-mobile-web-app-title" content="PokeBot" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://pokebot.jonbailey.xyz/" />
+    <meta property="og:site_name" content="PokeBot Field Guide" />
     <meta property="og:title" content="PokeBot Field Guide" />
-    <meta property="og:description" content="Walk the field. Keep six. Never Add." />
+    <meta property="og:description" content="Walk the field. Stamp Keep, Watch, or Skip. Keep six. We never click Add." />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://pokebot.jonbailey.xyz/" />
     <meta property="og:image" content="https://pokebot.jonbailey.xyz/og.jpg?v=4.0.1" />
     <meta property="og:image:width" content="1200" />
@@ -26,17 +33,60 @@
     <meta name="twitter:description" content="You can have fifty. You can stand six." />
     <meta name="twitter:image" content="https://pokebot.jonbailey.xyz/og.jpg?v=4.0.1" />
     <meta name="twitter:image:alt" content="Worn beige handheld. The screen shows a green field with a lantern, a brick, and a triangle." />
-    <link rel="alternate" type="text/plain" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain text summary" />
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"PokeBot Field Guide","url":"https://pokebot.jonbailey.xyz/","applicationCategory":"GameApplication","operatingSystem":"Web","softwareVersion":"4.0.1","description":"Walk the field. Stamp Keep, Watch, or Skip. Keep six. We never click Add.","image":"https://pokebot.jonbailey.xyz/og.jpg?v=4.0.1","author":{"@type":"Person","name":"Jon Bailey","url":"https://jonbailey.xyz/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pokebot.jonbailey.xyz/#site","name":"PokeBot Field Guide","url":"https://pokebot.jonbailey.xyz/","inLanguage":"en","publisher":{"@id":"https://pokebot.jonbailey.xyz/#author"}},{"@type":"SoftwareApplication","@id":"https://pokebot.jonbailey.xyz/#app","name":"PokeBot Field Guide","url":"https://pokebot.jonbailey.xyz/","applicationCategory":"GameApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","softwareVersion":"4.0.1","inLanguage":"en","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","description":"Walk the field. Stamp Keep, Watch, or Skip. Keep six. We never click Add.","image":"https://pokebot.jonbailey.xyz/og.jpg?v=4.0.1","author":{"@id":"https://pokebot.jonbailey.xyz/#author"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Person","@id":"https://pokebot.jonbailey.xyz/#author","name":"Jon Bailey","url":"https://jonbailey.xyz/"}]}
     </script>
-    <link rel="icon" href="/og.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4.0.1" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-serif-4-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
   </head>
   <body>
     <a class="skip-link" href="#screen">Skip to screen</a>
     <div id="root"></div>
+    <noscript>
+      <div class="stage static">
+        <div class="housing">
+          <div class="brand-lock">
+            Field Guide System
+            <strong>POKEBOT</strong>
+            v4.0.1 handheld
+          </div>
+          <div class="bezel">
+            <div class="screen">
+              <main class="screen-main" id="screen">
+                <div class="screen-body">
+                  <div class="boot notice">
+                    <p class="boot-sys">NO SIGNAL</p>
+                    <h1 class="boot-mark">POKEBOT</h1>
+                    <p class="notice-body">
+                      The Field Guide runs entirely in your browser and needs JavaScript. Turn it on and reload to walk the field.
+                    </p>
+                    <div class="notice-links">
+                      <a class="btn" href="https://github.com/Pitchfork-and-Torch/pokebot">Source on GitHub</a>
+                    </div>
+                  </div>
+                </div>
+              </main>
+              <footer class="screen-status">
+                <p>
+                  Original work. Not affiliated with SpaceXAI, xAI, or Nintendo. Third-party Grok Bot templates are untrusted. Adding one accepts x.ai
+                  third-party bot terms. PokeBot never clicks Add for you.
+                </p>
+              </footer>
+            </div>
+          </div>
+          <div class="ports" aria-hidden="true">
+            <span><i class="led"></i>Standby</span>
+            <span>JavaScript off</span>
+          </div>
+        </div>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
     <script defer src="https://hits.jonbailey.xyz/c.js" data-site="pokebot"></script>
   </body>

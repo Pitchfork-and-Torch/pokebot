@@ -63,7 +63,11 @@ export function loadSave(): SaveFile {
 
 export function persistSave(save: SaveFile): void {
   if (typeof localStorage === "undefined") return;
-  localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+  } catch {
+    /* storage is full or blocked: keep playing from memory */
+  }
 }
 
 export function resetSave(): SaveFile {

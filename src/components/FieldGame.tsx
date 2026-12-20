@@ -456,7 +456,7 @@ export function FieldGame() {
             ) : null}
           </div>
         ) : null}
-        <div className="field-pad" aria-label="Tap controls">
+        <div className="field-pad" role="group" aria-label="Tap controls">
           <div className="field-dpad">
             <span />
             <button

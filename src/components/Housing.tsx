@@ -1,6 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { FOOTER, NAV, PRODUCT } from "../data/copy";
+import { FOOTER, NAV, PRODUCT, screenTitle } from "../data/copy";
 import { armAudio, play } from "../lib/sound";
 import { FableHoverProvider, useFableTip } from "../state/fableHover";
 import { useFieldPad } from "../state/fieldPad";
@@ -16,7 +16,13 @@ function isTypingTarget(el: EventTarget | null): boolean {
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
 }
 
-function HousingShell({ children }: { children: ReactNode }) {
+const MORE_INDEX = NAV.findIndex((item) => item.to === "/more");
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function HousingShell({ children, powered }: { children: ReactNode; powered: boolean }) {
   const { save, setMute, stats } = useSave();
   const { setSkin } = useSkin();
   const { tip, hot } = useFableTip();
@@ -24,8 +30,11 @@ function HousingShell({ children }: { children: ReactNode }) {
   const loc = useLocation();
   const nav = useNavigate();
   const bodyRef = useRef<HTMLDivElement>(null);
-  const idx = Math.max(0, NAV.findIndex((item) => item.to === loc.pathname));
-  const mode = NAV[idx] ?? NAV[0];
+  const path = loc.pathname === "/field" ? "/guide" : loc.pathname;
+  const dial = NAV.findIndex((item) => item.to === path);
+  // Screens that are not on the dial are reached from More, so they sit there.
+  const idx = dial >= 0 ? dial : Math.max(0, MORE_INDEX);
+  const title = screenTitle(path).toUpperCase();
   const capPct = Math.min(100, (stats.cap / 50) * 100);
   const fable = save.tutorial !== false;
 
@@ -38,7 +47,7 @@ function HousingShell({ children }: { children: ReactNode }) {
   }
 
   function scrollBody(dir: -1 | 1) {
-    bodyRef.current?.scrollBy({ top: dir * 96, behavior: "smooth" });
+    bodyRef.current?.scrollBy({ top: dir * 96, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
   function pressA() {
@@ -47,7 +56,7 @@ function HousingShell({ children }: { children: ReactNode }) {
       return;
     }
     play("a", save.mute);
-    const btn = bodyRef.current?.querySelector("button.primary") as HTMLButtonElement | null;
+    const btn = bodyRef.current?.querySelector<HTMLElement>("button.primary, a.btn.primary");
     btn?.click();
   }
 
@@ -58,7 +67,7 @@ function HousingShell({ children }: { children: ReactNode }) {
     }
     play("b", save.mute);
     if (loc.pathname !== "/") nav("/");
-    else bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    else bodyRef.current?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
   useEffect(() => {
@@ -101,19 +110,22 @@ function HousingShell({ children }: { children: ReactNode }) {
         <i />
         <i />
       </div>
-      <div className="housing-tools">
-        <button type="button" className="ghost" onClick={() => setSkin("desk")}>
+      <h1 className="sr-only">
+        {PRODUCT.name} {PRODUCT.title}
+      </h1>
+      <div className="housing-tools" role="group" aria-label="Display options">
+        <button type="button" className="ghost" onClick={() => setSkin("desk")} aria-label="Desk layout">
           Desk
         </button>
         <FableSwitch />
       </div>
       {fable && <FableWest />}
-      <div className="housing">
-        <header className="brand-lock">
+      <div className="housing" data-powered={powered}>
+        <div className="brand-lock" aria-hidden="true">
           Field Guide System
           <strong>POKEBOT</strong>
           {PRODUCT.version} handheld
-        </header>
+        </div>
         <div className="bezel">
           <div className="screen">
             <main className="screen-main" id="screen" tabIndex={-1}>
@@ -161,11 +173,11 @@ function HousingShell({ children }: { children: ReactNode }) {
                   >
                     LEFT
                   </button>
-                  <div className="mode-name">
+                  <div className="mode-name" role="status">
                     <span className="dim">
                       {idx + 1}/{NAV.length}
                     </span>
-                    <strong>{mode?.title}</strong>
+                    <strong>{title}</strong>
                   </div>
                   <button
                     type="button"
@@ -184,7 +196,9 @@ function HousingShell({ children }: { children: ReactNode }) {
                 </div>
               </div>
             </main>
-            <footer className="screen-status">{FOOTER}</footer>
+            <footer className="screen-status">
+              <p>{FOOTER}</p>
+            </footer>
           </div>
         </div>
         <div className="controls">
@@ -263,8 +277,11 @@ function HousingShell({ children }: { children: ReactNode }) {
             </button>
           </div>
         </div>
-        <div className="ports">
-          <span>Power on</span>
+        <div className="ports" aria-hidden="true">
+          <span>
+            <i className="led" />
+            Power {powered ? "on" : "off"}
+          </span>
           <span>A identify · B back</span>
         </div>
       </div>
@@ -273,10 +290,10 @@ function HousingShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function Housing({ children }: { children: ReactNode }) {
+export function Housing({ children, powered = true }: { children: ReactNode; powered?: boolean }) {
   return (
     <FableHoverProvider>
-      <HousingShell>{children}</HousingShell>
+      <HousingShell powered={powered}>{children}</HousingShell>
     </FableHoverProvider>
   );
 }

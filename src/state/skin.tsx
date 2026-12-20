@@ -13,6 +13,7 @@ export function SkinProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     persistSkin(skin);
+    document.documentElement.dataset.skin = skin;
     document.body.dataset.skin = skin;
   }, [skin]);
 

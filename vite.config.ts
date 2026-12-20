@@ -85,6 +85,11 @@ export default defineConfig({
   plugins: [react(), identifyPlugin()],
   server: { host: "127.0.0.1", port: 5173, strictPort: true },
   preview: { host: "127.0.0.1", port: 4173, strictPort: true },
+  build: {
+    rollupOptions: {
+      input: { main: "index.html", notFound: "404.html" },
+    },
+  },
   test: {
     environment: "jsdom",
     include: ["src/test/**/*.test.ts", "src/test/**/*.test.tsx"],

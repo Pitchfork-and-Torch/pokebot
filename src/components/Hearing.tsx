@@ -191,7 +191,7 @@ export function Hearing() {
           </div>
           <div className="row">
             {result.sourceUrl ? (
-              <a className="primary" href={result.sourceUrl} target="_blank" rel="noreferrer">
+              <a className="btn ghost" href={result.sourceUrl} target="_blank" rel="noreferrer">
                 Open share link (you Add)
               </a>
             ) : null}
@@ -222,7 +222,9 @@ export function Hearing() {
         </p>
       )}
 
-      {(api.save.laneLecture || flash) && <p className="hearing-lecture">{api.save.laneLecture || flash}</p>}
+      <div role="status">
+        {(api.save.laneLecture || flash) && <p className="hearing-lecture">{api.save.laneLecture || flash}</p>}
+      </div>
 
       <form onSubmit={onIdentify} className="hearing-paste">
         <label htmlFor="wild">Paste</label>

@@ -49,7 +49,9 @@ export function IndexChrome() {
       <button type="button" className={hot("downloadIndex").trim()} onClick={downloadMd} {...tip("downloadIndex")}>
         Save file
       </button>
-      {note ? <span className="dim">{note}</span> : null}
+      <span className="dim" role="status">
+        {note}
+      </span>
     </div>
   );
 }

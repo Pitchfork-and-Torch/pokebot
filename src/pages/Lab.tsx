@@ -7,13 +7,16 @@ export function Lab() {
   return (
     <Screen title="Lab">
       <h2>Types</h2>
-      <div>
+      <dl className="type-table">
         {TYPE_IDS.map((id) => (
-          <p key={id}>
-            <TypeChip id={id} /> {TYPE_META[id].job}
-          </p>
+          <div key={id}>
+            <dt>
+              <TypeChip id={id} />
+            </dt>
+            <dd>{TYPE_META[id].job}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
       <h2>Rarity</h2>
       <ul className="why">
         <li>common: vague job, general helper, no never-list</li>

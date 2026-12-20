@@ -145,6 +145,7 @@ export function Match() {
         <label>
           Side A
           <select aria-label="Side A" value={specA?.id ?? ""} onChange={(e) => setAId(e.target.value)} {...tip("matchA")}>
+            {six.length === 0 && <option value="">Six is empty</option>}
             {six.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -166,6 +167,7 @@ export function Match() {
             {...tip("matchB")}
           >
             {challenger && <option value="__chal__">{challenger.name}</option>}
+            {!challenger && six.length < 2 && <option value="">{six.length === 0 ? "Six is empty" : "Pin a second"}</option>}
             {six.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -183,7 +185,9 @@ export function Match() {
         <button type="button" className={hot("copyChallenge").trim()} onClick={() => void copySlip()} {...tip("copyChallenge")}>
           Copy CHALLENGE.md
         </button>
-        <span className="dim">{copied}</span>
+        <span className="dim" role="status">
+          {copied}
+        </span>
       </div>
       <div className="row">
         <button className={`primary${hot("matchRun")}`} type="button" onClick={run} {...tip("matchRun")}>
@@ -193,7 +197,7 @@ export function Match() {
           Download PNG
         </button>
       </div>
-      {note && <p className="hearing-lecture">{note}</p>}
+      <div role="status">{note && <p className="hearing-lecture">{note}</p>}</div>
       {slams.length > 0 && (
         <div className="match-glass">
           <div className="match-names">

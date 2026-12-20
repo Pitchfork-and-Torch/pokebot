@@ -64,6 +64,10 @@ Share links are public. Adding a third-party bot accepts x.ai third-party terms.
 
 Original work. MIT. Not affiliated with SpaceXAI, xAI, or Nintendo. Product nouns: Field Guide, Index, Specimen, Encounter, Catch, Train, Slot, Box, Release, Gym, Type, Shiny, Legendary.
 
+## Hosting
+
+Cloudflare Pages serves `dist/`. `public/_headers` carries the security headers and cache rules. `404.html` answers unknown paths with a real 404, so only `/` is indexable; every screen lives behind a hash route. `functions/api/identify.ts` fetches a pasted share URL and accepts POST only.
+
 ## Stack
 
 Vite 5, React 18, TypeScript strict, hash routes, one CSS file. Classifier and roster math are unit-tested.

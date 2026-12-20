@@ -14,6 +14,37 @@ export const NAV = [
   { to: "/more", label: "MORE", title: "MORE" },
 ] as const;
 
+export const SCREEN_TITLES: Record<string, string> = {
+  "/": "Paste",
+  "/guide": "Field",
+  "/field": "Field",
+  "/six": "Six",
+  "/team": "Six",
+  "/box": "Box",
+  "/index": "Box",
+  "/more": "More",
+  "/dex": "Botdex",
+  "/gym": "Gym",
+  "/pack": "Pack",
+  "/share": "Trainer card",
+  "/lab": "Lab",
+  "/encounters": "Encounter log",
+  "/import": "Import",
+};
+
+export const NOT_FOUND_TITLE = "Not found";
+
+export function screenTitle(path: string): string {
+  return SCREEN_TITLES[path] ?? NOT_FOUND_TITLE;
+}
+
+export function documentTitle(path?: string): string {
+  const site = `${PRODUCT.name} ${PRODUCT.title}`;
+  return path === undefined ? site : `${screenTitle(path)} - ${site}`;
+}
+
+export const SOURCE_URL = "https://github.com/Pitchfork-and-Torch/pokebot";
+
 export const MORE_LINKS = [
   { to: "/pack", label: "Pack", title: "Install pack" },
   { to: "/gym", label: "Monday", title: "Monday gym" },

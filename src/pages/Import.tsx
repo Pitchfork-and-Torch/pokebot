@@ -60,7 +60,7 @@ export function ImportPage() {
           </div>
         </>
       )}
-      {note && <p>{note}</p>}
+      <div role="status">{note && <p className="hearing-lecture">{note}</p>}</div>
     </Screen>
   );
 }
