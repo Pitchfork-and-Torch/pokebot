@@ -13,9 +13,11 @@ import { ImportPage } from "./pages/Import";
 import { IndexPage } from "./pages/IndexPage";
 import { Lab } from "./pages/Lab";
 import { More } from "./pages/More";
+import { NotFound } from "./pages/NotFound";
 import { Pack } from "./pages/Pack";
 import { Share } from "./pages/Share";
 import { Team } from "./pages/Team";
+import { documentTitle } from "./data/copy";
 import { armAudio, play } from "./lib/sound";
 import { FieldPadProvider } from "./state/fieldPad";
 import { useSave } from "./state/save";
@@ -41,7 +43,7 @@ function AppRoutes() {
       <Route path="/pack" element={<Pack />} />
       <Route path="/lab" element={<Lab />} />
       <Route path="/share" element={<Share />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
@@ -88,13 +90,19 @@ export function App() {
     return () => window.clearTimeout(t);
   }, [on, skin]);
 
+  const booting = skin === "handheld" && !on;
+
+  useEffect(() => {
+    document.title = booting ? documentTitle() : documentTitle(loc.pathname);
+  }, [booting, loc.pathname]);
+
   const routes = <AppRoutes />;
 
   return (
     <FableHoverProvider>
       <FieldPadProvider>
         {skin === "handheld" ? (
-          <Housing>{on ? routes : <Boot onPower={power} />}</Housing>
+          <Housing powered={on}>{on ? routes : <Boot onPower={power} />}</Housing>
         ) : (
           <Desk>{routes}</Desk>
         )}
