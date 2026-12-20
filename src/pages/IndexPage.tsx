@@ -96,7 +96,9 @@ export function IndexPage() {
           Load file
           <input type="file" accept=".md,.txt,text/markdown,text/plain" onChange={loadFile} />
         </label>
-        <span className="dim">{copied}</span>
+        <span className="dim" role="status">
+          {copied}
+        </span>
       </div>
       <label htmlFor="idx-in">Paste INDEX.md from the Grok Bot, or from ENC</label>
       <textarea id="idx-in" rows={3} value={incoming} onChange={(e) => setIncoming(e.target.value)} />
@@ -119,7 +121,7 @@ export function IndexPage() {
         </button>
       </div>
       {showFile && <pre className="index-preview">{md}</pre>}
-      {api.save.caught.length === 0 && <p>Empty. Identify on ENC or ingest a dump on IN.</p>}
+      {api.save.caught.length === 0 && <p className="dim">Empty. Keep one on Paste or in the Field and it lands here.</p>}
       <div className="pick-list">
         {api.save.caught.map((s) => (
           <button

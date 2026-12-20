@@ -84,14 +84,15 @@ export function Dex() {
           </button>
         ))}
       </div>
-      <div className="pick-list" role="listbox" aria-label="Botdex">
-        {rows.length === 0 && <p className="dim">{book === "wild" ? "No wilds yet. Stamp jobs on Encounter. They land here." : "No field plates in this type."}</p>}
+      {rows.length === 0 && (
+        <p className="dim">{book === "wild" ? "No wilds yet. Stamp jobs on Paste or in the Field. They land here." : "No field plates in this type."}</p>
+      )}
+      <div className="pick-list" role="group" aria-label="Plates">
         {rows.map((e) => (
           <button
             key={e.key}
             type="button"
-            role="option"
-            aria-selected={e.key === selected?.key}
+            aria-pressed={e.key === selected?.key}
             className={`${e.key === selected?.key ? "selected" : ""} ${e.mark === "unseen" ? "unseen" : ""}`.trim()}
             onClick={() => pick(e)}
             {...tip("dexPick")}

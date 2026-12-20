@@ -54,7 +54,7 @@ export function PackViewer() {
     try {
       await navigator.clipboard.writeText(current.body);
       play("catch", save.mute);
-      setCopied("Copied. PokeBot already exists in Grok Bot desktop. Paste only if you are seeding another machine.");
+      setCopied(`${current.label} copied. Paste it into your Grok Bot.`);
     } catch {
       setCopied("Copy failed. Select the text.");
     }
@@ -64,9 +64,7 @@ export function PackViewer() {
     <div className="pack">
       <p className="lede">The site is the trailer. This pack is the creature. Site Index is local. Bot INDEX.md weld is trainer-mode. You still click Add on x.ai.</p>
       <p className="dim">
-        {share
-          ? `Live share URL on disk: ${share}`
-          : "Bot exists on this desktop. Share link not copied yet. Paste it into pack/SHARE_URL.txt when you have it."}
+        {share ? `Public share link: ${share}` : "No public share link yet. Build your own: paste PROFILE.md into a new Grok Bot."}
       </p>
       <label htmlFor="packfile">File</label>
       <select id="packfile" value={id} onChange={(e) => setId(e.target.value)}>
@@ -80,7 +78,9 @@ export function PackViewer() {
         <button className={`primary${hot("packCopy")}`} type="button" onClick={() => void copy()} {...tip("packCopy")}>
           Copy {current?.label}
         </button>
-        <span className="dim">{copied}</span>
+        <span className="dim" role="status">
+          {copied}
+        </span>
       </div>
       <pre>{current?.body}</pre>
     </div>

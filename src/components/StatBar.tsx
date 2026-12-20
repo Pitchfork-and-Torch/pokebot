@@ -7,6 +7,7 @@ export function StatBar() {
   return (
     <div
       className={`statbar ${stats.capLevel}${hot("stats")}`}
+      role="group"
       tabIndex={0}
       aria-label="Roster counters"
       {...tip("stats")}

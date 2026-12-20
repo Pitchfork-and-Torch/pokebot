@@ -30,7 +30,7 @@ export function TeamGrid() {
       {holes.length > 0 && api.save.activeIds.some(Boolean) && (
         <p className="dim">Holes: {holes.map((t) => TYPE_META[t].label).join(", ")}</p>
       )}
-      <div className="team-grid" role="list">
+      <div className="team-grid" role="group" aria-label="Active six">
         {api.save.activeIds.map((id, i) => {
           const spec = id ? api.caughtById(id) : undefined;
           return (
